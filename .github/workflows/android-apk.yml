@@ -81,7 +81,7 @@ jobs:
 
       # --- Bundled local AI model -------------------------------------------
       - name: Set up Python for model conversion
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -460,7 +460,7 @@ jobs:
       # The signed APK must contain the same native bridge and model as debug.
       - name: Set up Python for model conversion
         if: env.SIGNING_READY == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
