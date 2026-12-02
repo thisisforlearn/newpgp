@@ -208,7 +208,7 @@ jobs:
 
       - name: Download desktop artifacts
         if: steps.resolve.outputs.ready == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: newpgp-desktop-*
           path: release-assets/desktop
@@ -218,7 +218,7 @@ jobs:
 
       - name: Download CLI artifacts
         if: steps.resolve.outputs.ready == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: newpgp-cli-*
           path: release-assets/cli
@@ -228,7 +228,7 @@ jobs:
 
       - name: Download Android debug APKs
         if: steps.resolve.outputs.ready == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: newpgp-*-debug
           path: release-assets/android
@@ -239,7 +239,7 @@ jobs:
       - name: Download signed APK if available
         if: steps.resolve.outputs.ready == 'true'
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: newpgp-keyboard-release
           path: release-assets/android
@@ -250,7 +250,7 @@ jobs:
       - name: Download browser extension artifact
         if: steps.resolve.outputs.ready == 'true' && steps.resolve.outputs.ext_run != ''
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: newpgp-browser-extension
           path: release-assets/extension
